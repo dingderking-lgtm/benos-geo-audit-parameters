@@ -1,0 +1,595 @@
+{
+  "publisher": "Benos AI",
+  "website": "https://benosai.com/",
+  "version": "dual-audit-32",
+  "status": "published",
+  "notes": [
+    "各报告按自身审计类型独立分级。维度权重以百分比计，等级区间含两端。",
+    "实际权重以 dimensions[].weight 为准。未启用体裁校准时保留该类页面的基础权重。混合体裁按本次报告读取，calibration.mix 中的体裁占比与维度权重含义不同。",
+    "最终分还受页面质量检查影响，单凭维度分和权重无法完整复算。独立内容质量、来源读取覆盖率、核验完成率分别呈现。",
+    "来源覆盖和核验完成的分母都是纳入核对的声明数。没有可统计声明或范围截断时，两项比例为 null。缺少整个诊断对象时不推定为零。",
+    "核验完成包含完整对应和明确冲突。来源对应关系不能证明现实中的事实为真。SEO 分数不预测排名，GEO 分数不预测引用概率。"
+  ],
+  "gradesInclusive": {
+    "A": [
+      85,
+      100
+    ],
+    "B": [
+      70,
+      84
+    ],
+    "C": [
+      55,
+      69
+    ],
+    "D": [
+      0,
+      54
+    ]
+  },
+  "dimensions": {
+    "info_gain": {
+      "label": "信息增益度",
+      "en": "Information gain"
+    },
+    "anti_scaled_abuse": {
+      "label": "反模板指纹",
+      "en": "Originality and repetition"
+    },
+    "burstiness_rhythm": {
+      "label": "句式节奏感",
+      "en": "Sentence rhythm"
+    },
+    "eeat_trust": {
+      "label": "经验与可信度",
+      "en": "Experience and sources"
+    },
+    "intent_uniqueness": {
+      "label": "内容搜索意图匹配度",
+      "en": "Content search-intent match"
+    },
+    "onpage_technical": {
+      "label": "标题搜索意图与链接",
+      "en": "Title search intent & links"
+    },
+    "chunk_self_containment": {
+      "label": "切片自洽度",
+      "en": "Self-contained sections"
+    },
+    "fan_out_coverage": {
+      "label": "子问题覆盖",
+      "en": "Follow-up questions"
+    },
+    "fact_citation_density": {
+      "label": "数据与出处线索",
+      "en": "Data and source signals"
+    },
+    "entity_schema_graph": {
+      "label": "实体摘要底座",
+      "en": "Answer and article markup"
+    },
+    "meta_clarity": {
+      "label": "标题与摘要搜索意图",
+      "en": "Title & meta search intent"
+    },
+    "structure_heading": {
+      "label": "内容结构与意图匹配",
+      "en": "Content & intent structure"
+    },
+    "links_media": {
+      "label": "内链与媒体规范",
+      "en": "Links and images"
+    },
+    "indexability": {
+      "label": "规范地址与技术标记",
+      "en": "Canonical and markup"
+    },
+    "value_directness": {
+      "label": "价值直答清晰度",
+      "en": "Direct answer"
+    },
+    "specs_evidence": {
+      "label": "规格与事实依据",
+      "en": "Specifications and evidence"
+    },
+    "entity_schema": {
+      "label": "实体与结构化底座",
+      "en": "Entities and structured data"
+    },
+    "human_trust": {
+      "label": "可读性与正文完整性",
+      "en": "Readability and integrity"
+    }
+  },
+  "baseWeightsPct": {
+    "article": {
+      "seo": {
+        "info_gain": 25,
+        "anti_scaled_abuse": 20,
+        "burstiness_rhythm": 15,
+        "eeat_trust": 15,
+        "intent_uniqueness": 10,
+        "onpage_technical": 15
+      },
+      "geo": {
+        "chunk_self_containment": 30,
+        "fan_out_coverage": 25,
+        "fact_citation_density": 25,
+        "entity_schema_graph": 20
+      }
+    },
+    "landing": {
+      "seo": {
+        "meta_clarity": 30,
+        "structure_heading": 25,
+        "links_media": 25,
+        "indexability": 20
+      },
+      "geo": {
+        "value_directness": 30,
+        "specs_evidence": 30,
+        "entity_schema": 20,
+        "human_trust": 20
+      }
+    }
+  },
+  "geoAxisMap": {
+    "extraction": {
+      "article": "chunk_self_containment",
+      "landing": "human_trust"
+    },
+    "coverage": {
+      "article": "fan_out_coverage",
+      "landing": "value_directness"
+    },
+    "evidence": {
+      "article": "fact_citation_density",
+      "landing": "specs_evidence"
+    },
+    "entities": {
+      "article": "entity_schema_graph",
+      "landing": "entity_schema"
+    }
+  },
+  "geoAxisOrder": [
+    "extraction",
+    "coverage",
+    "evidence",
+    "entities"
+  ],
+  "geoSingleGenre": {
+    "guide": {
+      "label": "步骤指南",
+      "en": "Guide",
+      "weights": {
+        "extraction": 30,
+        "coverage": 35,
+        "evidence": 20,
+        "entities": 15
+      }
+    },
+    "faq": {
+      "label": "问答",
+      "en": "Q&A",
+      "weights": {
+        "extraction": 30,
+        "coverage": 35,
+        "evidence": 20,
+        "entities": 15
+      }
+    },
+    "reference": {
+      "label": "概念说明",
+      "en": "Reference",
+      "weights": {
+        "extraction": 35,
+        "coverage": 25,
+        "evidence": 20,
+        "entities": 20
+      }
+    },
+    "case": {
+      "label": "案例",
+      "en": "Case study",
+      "weights": {
+        "extraction": 20,
+        "coverage": 20,
+        "evidence": 45,
+        "entities": 15
+      }
+    },
+    "research": {
+      "label": "研究报告",
+      "en": "Research",
+      "weights": {
+        "extraction": 20,
+        "coverage": 20,
+        "evidence": 45,
+        "entities": 15
+      }
+    },
+    "comparison": {
+      "label": "比较",
+      "en": "Comparison",
+      "weights": {
+        "extraction": 20,
+        "coverage": 30,
+        "evidence": 35,
+        "entities": 15
+      }
+    },
+    "review": {
+      "label": "测评",
+      "en": "Review",
+      "weights": {
+        "extraction": 20,
+        "coverage": 30,
+        "evidence": 35,
+        "entities": 15
+      }
+    },
+    "news": {
+      "label": "新闻",
+      "en": "News",
+      "weights": {
+        "extraction": 20,
+        "coverage": 20,
+        "evidence": 35,
+        "entities": 25
+      }
+    },
+    "product": {
+      "label": "产品",
+      "en": "Product",
+      "weights": {
+        "extraction": 25,
+        "coverage": 25,
+        "evidence": 30,
+        "entities": 20
+      }
+    },
+    "interview": {
+      "label": "访谈",
+      "en": "Interview",
+      "weights": {
+        "extraction": 30,
+        "coverage": 25,
+        "evidence": 20,
+        "entities": 25
+      }
+    },
+    "opinion": {
+      "label": "观点",
+      "en": "Opinion",
+      "weights": {
+        "extraction": 30,
+        "coverage": 25,
+        "evidence": 20,
+        "entities": 25
+      }
+    }
+  },
+  "qualityWeightsPct": {
+    "readable": 40,
+    "organization": 35,
+    "context": 25
+  },
+  "fields": {
+    "track": {
+      "track": "通用",
+      "unit": "枚举",
+      "description": "seo 或 geo，表示当前报告的审计类型"
+    },
+    "score": {
+      "track": "通用",
+      "unit": "分",
+      "description": "该项审计的最终得分，取值为 0 至 100"
+    },
+    "grade": {
+      "track": "通用",
+      "unit": "等级",
+      "description": "按当前报告的最终得分划分 A 至 D 级"
+    },
+    "dimensions[].key": {
+      "track": "通用",
+      "unit": "标识",
+      "description": "评分维度的稳定字段名，见权重表"
+    },
+    "dimensions[].label": {
+      "track": "通用",
+      "unit": "文本",
+      "description": "报告语言对应的维度名称"
+    },
+    "dimensions[].score": {
+      "track": "通用",
+      "unit": "分",
+      "description": "当前页面在该维度的分值"
+    },
+    "dimensions[].weight": {
+      "track": "通用",
+      "unit": "%",
+      "description": "该维度本次实际采用的权重"
+    },
+    "plan.version": {
+      "track": "通用",
+      "unit": "标识",
+      "description": "本次审计的评分版本"
+    },
+    "plan.sampled": {
+      "track": "通用",
+      "unit": "布尔",
+      "description": "是否采用了抽样内容"
+    },
+    "findings[].severity": {
+      "track": "通用",
+      "unit": "枚举",
+      "description": "high 为高优先级，medium 为中优先级，info 为信息提示"
+    },
+    "findings[].title": {
+      "track": "通用",
+      "unit": "文本",
+      "description": "发现的问题或建议复核的项目"
+    },
+    "findings[].evidence": {
+      "track": "通用",
+      "unit": "文本",
+      "description": "报告列出的观察依据"
+    },
+    "findings[].advice": {
+      "track": "通用",
+      "unit": "文本",
+      "description": "建议的修改或复核方式"
+    },
+    "metrics.wordCount": {
+      "track": "通用",
+      "unit": "文本单位",
+      "description": "正文长度统计，受语言和分词方式影响"
+    },
+    "metrics.h2Count": {
+      "track": "通用",
+      "unit": "个",
+      "description": "识别出的二级标题数量"
+    },
+    "metrics.imageCount": {
+      "track": "通用",
+      "unit": "个",
+      "description": "识别出的图片数量"
+    },
+    "metrics.missingAltCount": {
+      "track": "通用",
+      "unit": "个",
+      "description": "缺少替代文本的图片数量"
+    },
+    "metrics.internalLinkCount": {
+      "track": "通用",
+      "unit": "条",
+      "description": "识别出的站内链接数"
+    },
+    "metrics.externalLinkCount": {
+      "track": "通用",
+      "unit": "条",
+      "description": "识别出的站外链接数，不能单独证明存在有效引用"
+    },
+    "metrics.hasSchema": {
+      "track": "通用",
+      "unit": "布尔",
+      "description": "检测到结构化数据线索，具体问题见结构化数据检查"
+    },
+    "metrics.hasFaq": {
+      "track": "通用",
+      "unit": "布尔",
+      "description": "检测到问答内容"
+    },
+    "metrics.hasDirectAnswer": {
+      "track": "通用",
+      "unit": "布尔",
+      "description": "检测到直接回答信号"
+    },
+    "metrics.quantFactCount": {
+      "track": "通用",
+      "unit": "个",
+      "description": "识别出的量化事实线索，与进入证据核对的声明数口径不同"
+    },
+    "metrics.seoIntent.primaryKeyword": {
+      "track": "SEO",
+      "unit": "文本",
+      "description": "由页面推断的主要关键词"
+    },
+    "metrics.seoIntent.keywordSource": {
+      "track": "SEO",
+      "unit": "枚举",
+      "description": "主要关键词的提取位置"
+    },
+    "metrics.seoIntent.intentType": {
+      "track": "SEO",
+      "unit": "枚举",
+      "description": "页面主要搜索意图"
+    },
+    "metrics.seoIntent.titleIntent.score": {
+      "track": "SEO",
+      "unit": "分",
+      "description": "标题与推断搜索意图的匹配程度"
+    },
+    "metrics.seoIntent.contentIntent.score": {
+      "track": "SEO",
+      "unit": "分",
+      "description": "正文与推断搜索意图的匹配程度"
+    },
+    "metrics.seoIntent.alignmentScore": {
+      "track": "SEO",
+      "unit": "分",
+      "description": "页面搜索意图的一致程度"
+    },
+    "metrics.seoIntent.zones[].coveragePct": {
+      "track": "SEO",
+      "unit": "%",
+      "description": "相应页面区域的关键词覆盖程度"
+    },
+    "metrics.seoIntent.semanticAnalysis.coverageScore": {
+      "track": "SEO",
+      "unit": "分",
+      "description": "相关语义主题的覆盖程度"
+    },
+    "metrics.seoIntent.extractedMeta.h1Count": {
+      "track": "SEO",
+      "unit": "个",
+      "description": "识别出的一级标题数量"
+    },
+    "metrics.geoIntelligence.calibration.genre": {
+      "track": "GEO",
+      "unit": "枚举",
+      "description": "体裁标识，混合体裁需同时查看 mix"
+    },
+    "metrics.geoIntelligence.calibration.applied": {
+      "track": "GEO",
+      "unit": "布尔",
+      "description": "是否采用体裁校准"
+    },
+    "metrics.geoIntelligence.calibration.weights": {
+      "track": "GEO",
+      "unit": "百分比数组",
+      "description": "按提取、覆盖、依据、实体排列，落地页请按维度标识对应"
+    },
+    "metrics.geoIntelligence.readinessScore": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "引用准备度诊断，不能解释为被模型引用的概率"
+    },
+    "metrics.geoIntelligence.answerReadiness.score": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "答案可提取程度"
+    },
+    "metrics.geoIntelligence.evidenceCredibility.score": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "依据可信度的页面线索评分"
+    },
+    "metrics.geoIntelligence.openingAnswer.supported": {
+      "track": "GEO",
+      "unit": "布尔",
+      "description": "开篇是否满足直接回答检查"
+    },
+    "metrics.geoIntelligence.schemaAudit.blockCount": {
+      "track": "GEO",
+      "unit": "个",
+      "description": "检查到的结构化数据块数量"
+    },
+    "metrics.geoIntelligence.assertions.questions": {
+      "track": "GEO",
+      "unit": "个",
+      "description": "该项诊断识别到的问题数量"
+    },
+    "metrics.geoIntelligence.assertions.answered": {
+      "track": "GEO",
+      "unit": "个",
+      "description": "该项诊断识别到已有回答的问题数量"
+    },
+    "metrics.geoIntelligence.hygiene.brokenParagraphSplits": {
+      "track": "GEO",
+      "unit": "处",
+      "description": "疑似不当断段的数量"
+    },
+    "metrics.geoIntelligence.measures.quality.score": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "独立内容质量，正文不足时质量对象可为空"
+    },
+    "metrics.geoIntelligence.measures.quality.readable": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "可读性"
+    },
+    "metrics.geoIntelligence.measures.quality.organization": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "内容组织"
+    },
+    "metrics.geoIntelligence.measures.quality.context": {
+      "track": "GEO",
+      "unit": "分",
+      "description": "上下文完整性"
+    },
+    "metrics.geoIntelligence.measures.facts.total": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "纳入核对范围的声明数"
+    },
+    "metrics.geoIntelligence.measures.facts.read": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "已读到对应来源的声明数，同一来源可涉及多条声明"
+    },
+    "metrics.geoIntelligence.measures.facts.aligned": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "整条声明与来源完整对应"
+    },
+    "metrics.geoIntelligence.measures.facts.conflicts": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "存在明确冲突"
+    },
+    "metrics.geoIntelligence.measures.facts.partial": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "来源只支持声明的部分内容"
+    },
+    "metrics.geoIntelligence.measures.facts.mixed": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "证据存在分歧，结论尚未统一"
+    },
+    "metrics.geoIntelligence.measures.facts.unsupported": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "现有材料未能支持声明，不能据此断言它为假"
+    },
+    "metrics.geoIntelligence.measures.facts.pending": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "待核对，尚无明确判断"
+    },
+    "metrics.geoIntelligence.measures.facts.resolved": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "完整对应与明确冲突的合计"
+    },
+    "metrics.geoIntelligence.measures.facts.unbound": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "未关联来源的声明数"
+    },
+    "metrics.geoIntelligence.measures.facts.unread": {
+      "track": "GEO",
+      "unit": "条",
+      "description": "已关联来源但尚未读到来源内容的声明数"
+    },
+    "metrics.geoIntelligence.measures.facts.truncated": {
+      "track": "GEO",
+      "unit": "布尔",
+      "description": "核对范围是否被截断"
+    },
+    "metrics.geoIntelligence.measures.facts.readCoverage": {
+      "track": "GEO",
+      "unit": "% 或 null",
+      "description": "已读到来源的声明占全部纳入声明的比例"
+    },
+    "metrics.geoIntelligence.measures.facts.completion": {
+      "track": "GEO",
+      "unit": "% 或 null",
+      "description": "已完成判定的声明占全部纳入声明的比例，包含明确冲突"
+    }
+  },
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "relatedResearch": {
+    "title": "整句判对,问题找到了吗?面向 GEO 内容审计的声明级证据定位研究",
+    "author": "Benos AI",
+    "version": "1.0",
+    "published": "2026-12-20",
+    "doi": "10.5281/zenodo.25439662",
+    "url": "https://zenodo.org/records/25439662"
+  }
+}
